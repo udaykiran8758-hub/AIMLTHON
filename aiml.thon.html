@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎓 Smart Campus Assistant</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to right, #6a11cb, #2575fc);
+      color: #fff;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 20px;
+      font-size: 28px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      border-bottom: 2px solid #fff;
+    }
+
+    #chatbox {
+      width: 80%;
+      max-width: 700px;
+      height: 400px;
+      margin: 20px auto;
+      background: #fff;
+      color: #333;
+      border-radius: 15px;
+      padding: 20px;
+      overflow-y: auto;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .message {
+      margin: 12px 0;
+      padding: 10px;
+      border-radius: 10px;
+      max-width: 75%;
+      word-wrap: break-word;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+
+    .user {
+      background: #2575fc;
+      color: white;
+      margin-left: auto;
+      text-align: right;
+    }
+
+    .bot {
+      background: #f4f4f4;
+      color: #333;
+      text-align: left;
+      margin-right: auto;
+      border: 1px solid #ddd;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(5px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    #controls {
+      display: flex;
+      justify-content: center;
+      margin: 20px;
+    }
+
+    input {
+      flex: 1;
+      padding: 12px;
+      font-size: 16px;
+      border: none;
+      border-radius: 25px;
+      outline: none;
+    }
+
+    button {
+      padding: 12px 20px;
+      font-size: 16px;
+      margin-left: 10px;
+      border: none;
+      border-radius: 25px;
+      background: #ff9800;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #e68900;
+    }
+
+    footer {
+      margin-top: 20px;
+      font-size: 14px;
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+  <header>🎓 Smart Campus Assistant 🤖</header>
+
+  <div id="chatbox">
+    <div class="message bot">👋 Hello! I am your Smart Campus Assistant. How can I help you today? 📚🏫</div>
+  </div>
+
+  <div id="controls">
+    <input type="text" id="userInput" placeholder="Type your question... ✍" />
+    <button onclick="sendMessage()">🚀 Send</button>
+  </div>
+
+  <footer>Made with ❤ for Students | Campus AI Assistant</footer>
+
+  <script>
+    async function sendMessage() {
+      let input = document.getElementById("userInput").value;
+      let chatbox = document.getElementById("chatbox");
+
+      if(input.trim() === "") return;
+
+      // Show user message
+      chatbox.innerHTML += <div class="message user">🙋‍♂ You: ${input}</div>;
+      chatbox.scrollTop = chatbox.scrollHeight;
+
+      // Send request to backend
+      let res = await fetch("/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: input })
+      });
+
+      let data = await res.json();
+
+      // Show bot reply
+      chatbox.innerHTML += <div class="message bot">🤖 Bot: ${data.reply}</div>;
+      chatbox.scrollTop = chatbox.scrollHeight;
+
+      document.getElementById("userInput").value = "";
+    }
+
+    // Allow Enter key to send message
+    document.getElementById("userInput").addEventListener("keypress", function(e) {
+      if (e.key === "Enter") {
+        sendMessage();
+      }
+    });
+  </script>
+</body>
+</html>
